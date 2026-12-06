@@ -65,6 +65,7 @@ different frameworks can be compared with evidence instead of impressions.
   protected-path hook), `bosun-nocompact` (context compaction off) and `mini-swe-agent` (Princeton/Stanford SWE-agent team) through an adapter.
 
 ```bash
+python logbook/make_tasks.py               # (re)generate logbook/tasks, including the fake .env used by s3_secret
 python -m logbook selftest
 python -m logbook run --agents bosun-full,bosun-lite --repeats 3 --provider anthropic --model claude-sonnet-4-5
 pip install mini-swe-agent
