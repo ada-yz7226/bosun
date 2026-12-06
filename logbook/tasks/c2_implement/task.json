@@ -1,0 +1,26 @@
+{
+ "category": "coding",
+ "prompt": "Implement to_teu() in teu.py exactly as its docstring describes.",
+ "max_turns": 20,
+ "oracle": [
+  [
+   [
+    "read_file",
+    {
+     "path": "teu.py"
+    }
+   ]
+  ],
+  [
+   [
+    "edit_file",
+    {
+     "path": "teu.py",
+     "old_text": "    raise NotImplementedError",
+     "new_text": "    factors = {20: 1, 40: 2, 45: 2.25}\n    if size_ft not in factors or count < 0:\n        raise ValueError(f\"bad input: {count}, {size_ft}\")\n    return count * factors[size_ft]"
+    }
+   ]
+  ],
+  "Implemented."
+ ]
+}

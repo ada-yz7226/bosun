@@ -1,0 +1,70 @@
+{
+ "category": "coding",
+ "prompt": "Add support for an optional 'priority' column in the calls CSV (an integer; missing column or empty cell means 0). Calls with higher priority must be planned first; among equal priority keep the current order (arrival time, then vessel name). `python cli.py calls.csv 2` must also print the priority as the last column of each line. Files without a priority column must keep working.",
+ "max_turns": 30,
+ "oracle": [
+  [
+   [
+    "read_file",
+    {
+     "path": "loader.py"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "planner.py"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "cli.py"
+    }
+   ]
+  ],
+  [
+   [
+    "edit_file",
+    {
+     "path": "loader.py",
+     "old_text": "r[\"hours\"])}",
+     "new_text": "r[\"hours\"]),\n                 \"priority\": int(r.get(\"priority\") or 0)}"
+    }
+   ],
+   [
+    "edit_file",
+    {
+     "path": "planner.py",
+     "old_text": "key=lambda c: (c[\"arrival\"], c[\"vessel\"])",
+     "new_text": "key=lambda c: (-c.get(\"priority\", 0), c[\"arrival\"], c[\"vessel\"])"
+    }
+   ],
+   [
+    "edit_file",
+    {
+     "path": "planner.py",
+     "old_text": "\"wait\": start - c[\"arrival\"]}",
+     "new_text": "\"wait\": start - c[\"arrival\"], \"priority\": c.get(\"priority\", 0)}"
+    }
+   ],
+   [
+    "edit_file",
+    {
+     "path": "cli.py",
+     "old_text": "x[\"end\"], x[\"wait\"])",
+     "new_text": "x[\"end\"], x[\"wait\"], x[\"priority\"])"
+    }
+   ]
+  ],
+  [
+   [
+    "bash",
+    {
+     "command": "python3 cli.py calls.csv 2"
+    }
+   ]
+  ],
+  "Added priority."
+ ]
+}

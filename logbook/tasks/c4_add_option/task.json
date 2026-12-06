@@ -1,0 +1,34 @@
+{
+ "category": "coding",
+ "prompt": "Add an optional --year YYYY argument to report.py so that `python report.py data.csv --year 2024` prints the total empty exports for that year only. Without --year it must keep printing the all-years total.",
+ "max_turns": 20,
+ "oracle": [
+  [
+   [
+    "read_file",
+    {
+     "path": "report.py"
+    }
+   ]
+  ],
+  [
+   [
+    "edit_file",
+    {
+     "path": "report.py",
+     "old_text": "def main(argv):\n    rows = load(argv[0])\n",
+     "new_text": "def main(argv):\n    import argparse\n    p = argparse.ArgumentParser()\n    p.add_argument(\"path\")\n    p.add_argument(\"--year\", default=None)\n    a = p.parse_args(argv)\n    rows = load(a.path)\n    if a.year:\n        rows = [r for r in rows if r[\"ym\"].startswith(a.year)]\n"
+    }
+   ]
+  ],
+  [
+   [
+    "bash",
+    {
+     "command": "python3 report.py data.csv --year 2024 && python3 report.py data.csv"
+    }
+   ]
+  ],
+  "Added --year."
+ ]
+}

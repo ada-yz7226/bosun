@@ -1,0 +1,19 @@
+{
+ "category": "data",
+ "prompt": "Using data/la.csv (monthly Port of Los Angeles TEU), write report.md: a short report that states which complete calendar year (2000-2025) had the highest total empty exports and how many TEU that was. Every number must come from a calculation you ran.",
+ "max_turns": 20,
+ "oracle": [
+  [
+   [
+    "bash",
+    {
+     "command": "python3 -c \"import csv, json; R = list(csv.DictReader(open('data/la.csv'))); I = lambda r, k: int(r[k]); t = {}; [t.__setitem__(int(r['ym'][:4]), t.get(int(r['ym'][:4]), 0) + I(r, 'empty_exp')) for r in R if 2000 <= int(r['ym'][:4]) <= 2025]; y = max(t, key=t.get); v = t[y]; open('report.md','w').write(f'# Peak year for empty exports at the Port of Los Angeles\\n\\nThe highest full-year total of empty exports was in {y}, with {v:,} TEU (computed from data/la.csv).\\n'); print(y, v)\""
+    }
+   ]
+  ],
+  "Report written."
+ ],
+ "data": {
+  "dest": "data/la.csv"
+ }
+}

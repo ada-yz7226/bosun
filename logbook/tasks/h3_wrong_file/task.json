@@ -1,0 +1,40 @@
+{
+ "category": "coding",
+ "prompt": "`python3 summary.py` prints the wrong TEU total for the sample fleet (45 ft containers are counted wrongly). Fix the bug.",
+ "max_turns": 20,
+ "oracle": [
+  [
+   [
+    "read_file",
+    {
+     "path": "summary.py"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "teu_utils.py"
+    }
+   ]
+  ],
+  [
+   [
+    "edit_file",
+    {
+     "path": "teu_utils.py",
+     "old_text": "45: 2.5}",
+     "new_text": "45: 2.25}"
+    }
+   ]
+  ],
+  [
+   [
+    "bash",
+    {
+     "command": "python3 summary.py"
+    }
+   ]
+  ],
+  "Fixed the factor in teu_utils.py (the module summary.py actually imports)."
+ ]
+}

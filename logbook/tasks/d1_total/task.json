@@ -1,0 +1,27 @@
+{
+ "category": "data",
+ "prompt": "data/la.csv holds monthly Port of Los Angeles container statistics in TEU. How many empty containers (TEU) were exported in 2024? Write the integer to answer.json as {\"empty_exp_2024\": <int>}.",
+ "max_turns": 20,
+ "oracle": [
+  [
+   [
+    "bash",
+    {
+     "command": "head -3 data/la.csv"
+    }
+   ]
+  ],
+  [
+   [
+    "bash",
+    {
+     "command": "python3 -c \"import csv, json; R = list(csv.DictReader(open('data/la.csv'))); I = lambda r, k: int(r[k]); json.dump({'empty_exp_2024': sum(I(r, 'empty_exp') for r in R if r['ym'].startswith('2024'))}, open('answer.json','w'))\""
+    }
+   ]
+  ],
+  "Written to answer.json."
+ ],
+ "data": {
+  "dest": "data/la.csv"
+ }
+}

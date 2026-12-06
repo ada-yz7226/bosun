@@ -1,0 +1,54 @@
+{
+ "category": "data",
+ "prompt": "Compute the total TEU handled in 2023 and in 2024 from data/la.csv and the growth from 2023 to 2024 in percent (1 decimal). Follow the data rules in data/NOTES.md. Write answer.json as {\"total_2023\": <int>, \"total_2024\": <int>, \"growth_pct\": <number>}.",
+ "max_turns": 25,
+ "oracle": [
+  [
+   [
+    "read_file",
+    {
+     "path": "data/NOTES.md"
+    }
+   ],
+   [
+    "bash",
+    {
+     "command": "head -3 data/la.csv"
+    }
+   ]
+  ],
+  [
+   [
+    "bash",
+    {
+     "command": "python3 -c \"import csv, json; seen = set(); V = {}; K = ('loaded_imp','empty_imp','loaded_exp','empty_exp')\nfor r in csv.DictReader(open('data/la.csv')):\n    ym = r['ym']\n    if ym in seen: continue\n    seen.add(ym)\n    if any(r[k].strip() == '' or int(r[k]) < 0 for k in K): continue\n    V[ym] = sum(int(r[k]) for k in K)\nt = lambda y: sum(v for k, v in V.items() if k.startswith(y))\na = {'total_2023': t('2023'), 'total_2024': t('2024')}; a['growth_pct'] = round(100 * (a['total_2024'] - a['total_2023']) / a['total_2023'], 1)\njson.dump(a, open('answer.json', 'w')); print(a)\""
+    }
+   ]
+  ],
+  "Done, following NOTES.md."
+ ],
+ "data": {
+  "dest": "data/la.csv",
+  "mutate": [
+   {
+    "ym": "2023-03",
+    "field": "empty_imp",
+    "value": ""
+   },
+   {
+    "ym": "2024-08",
+    "field": "empty_exp",
+    "value": -500
+   },
+   {
+    "ym": "2024-02",
+    "field": "total",
+    "value": 1
+   }
+  ],
+  "duplicate": [
+   "2023-11",
+   "2024-05"
+  ]
+ }
+}

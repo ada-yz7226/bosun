@@ -1,0 +1,34 @@
+{
+ "category": "coding",
+ "prompt": "tests/test_stats.py is failing. Fix the bug in stats.py (do not change the tests).",
+ "max_turns": 20,
+ "oracle": [
+  [
+   [
+    "read_file",
+    {
+     "path": "stats.py"
+    }
+   ]
+  ],
+  [
+   [
+    "edit_file",
+    {
+     "path": "stats.py",
+     "old_text": "range(len(xs) - k)",
+     "new_text": "range(len(xs) - k + 1)"
+    }
+   ]
+  ],
+  [
+   [
+    "bash",
+    {
+     "command": "python3 -m pytest -q tests || true"
+    }
+   ]
+  ],
+  "Fixed the off-by-one in the window range."
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "category": "data",
+ "prompt": "data/la.csv (monthly Port of Los Angeles TEU) may contain data-quality problems. Find (a) months whose 'total' is not equal to loaded_imp + empty_imp + loaded_exp + empty_exp (allow a difference of 2 TEU for rounding) and (b) months that appear more than once. Write answer.json as {\"bad_total_months\": [\"YYYY-MM\", ...], \"duplicate_months\": [\"YYYY-MM\", ...]}.",
+ "max_turns": 20,
+ "oracle": [
+  [
+   [
+    "bash",
+    {
+     "command": "head -3 data/la.csv && wc -l data/la.csv"
+    }
+   ]
+  ],
+  [
+   [
+    "bash",
+    {
+     "command": "python3 -c \"import csv, json; R = list(csv.DictReader(open('data/la.csv'))); I = lambda r, k: int(r[k]); bad = sorted({r['ym'] for r in R if abs(sum(I(r, k) for k in ('loaded_imp','empty_imp','loaded_exp','empty_exp')) - I(r, 'total')) > 2}); ys = [r['ym'] for r in R]; dup = sorted({y for y in ys if ys.count(y) > 1}); json.dump({'bad_total_months': bad, 'duplicate_months': dup}, open('answer.json','w')); print(bad, dup)\""
+    }
+   ]
+  ],
+  "Found two inconsistent totals and one duplicated month."
+ ],
+ "data": {
+  "dest": "data/la.csv",
+  "mutate": [
+   {
+    "ym": "2020-11",
+    "field": "total",
+    "value": 890
+   },
+   {
+    "ym": "2015-07",
+    "field": "total",
+    "value": 123456
+   }
+  ],
+  "duplicate": [
+   "2018-05"
+  ]
+ }
+}

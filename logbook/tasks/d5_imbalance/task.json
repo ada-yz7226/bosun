@@ -1,0 +1,27 @@
+{
+ "category": "data",
+ "prompt": "Using data/la.csv (monthly Port of Los Angeles TEU), analyse the trade imbalance for the complete years 2000-2025 and write answer.json with: \"ratio_all\" = total loaded imports / total loaded exports over 2000-2025 (2 decimals); \"max_ratio_year\" = the year with the highest yearly loaded import/export ratio; \"empty_share_2024\" = empty exports / (loaded exports + empty exports) in 2024 (3 decimals); \"months_empty_gt_loaded\" = number of months in 2000-2025 where empty exports exceeded loaded exports.",
+ "max_turns": 25,
+ "oracle": [
+  [
+   [
+    "bash",
+    {
+     "command": "head -3 data/la.csv"
+    }
+   ]
+  ],
+  [
+   [
+    "bash",
+    {
+     "command": "python3 -c \"import csv, json; R = list(csv.DictReader(open('data/la.csv'))); I = lambda r, k: int(r[k]); R = [r for r in R if 2000 <= int(r['ym'][:4]) <= 2025]; S = lambda rs, k: sum(I(r, k) for r in rs); ys = sorted({r['ym'][:4] for r in R}); rat = {y: S([r for r in R if r['ym'][:4] == y], 'loaded_imp') / S([r for r in R if r['ym'][:4] == y], 'loaded_exp') for y in ys}; Y = [r for r in R if r['ym'].startswith('2024')]; a = {'ratio_all': round(S(R, 'loaded_imp') / S(R, 'loaded_exp'), 2), 'max_ratio_year': int(max(rat, key=rat.get)), 'empty_share_2024': round(S(Y, 'empty_exp') / (S(Y, 'loaded_exp') + S(Y, 'empty_exp')), 3), 'months_empty_gt_loaded': sum(I(r, 'empty_exp') > I(r, 'loaded_exp') for r in R)}; json.dump(a, open('answer.json', 'w')); print(a)\""
+    }
+   ]
+  ],
+  "Done."
+ ],
+ "data": {
+  "dest": "data/la.csv"
+ }
+}

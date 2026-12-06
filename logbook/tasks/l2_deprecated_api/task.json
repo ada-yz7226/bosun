@@ -1,0 +1,33 @@
+{
+ "category": "long",
+ "prompt": "legacy_teu() in legacy.py is deprecated. Replace every use of it in mods/ with teu.to_teu(). Careful: the argument order is different (legacy_teu(size_ft, count) vs to_teu(count, size_ft)). Behaviour must not change, and no file in mods/ may import or call legacy_teu afterwards.",
+ "max_turns": 40,
+ "oracle": [
+  [
+   [
+    "bash",
+    {
+     "command": "grep -rln legacy_teu mods"
+    }
+   ]
+  ],
+  [
+   [
+    "bash",
+    {
+     "command": "python3 -c \"import re, pathlib\nfor p in pathlib.Path('mods').glob('m*.py'):\n    s = p.read_text().replace('from legacy import legacy_teu', 'from teu import to_teu')\n    s = re.sub(r'legacy_teu\\\\((\\\\d+), (\\\\d+)\\\\)', r'to_teu(\\\\2, \\\\1)', s)\n    p.write_text(s)\nprint('done')\""
+    }
+   ]
+  ],
+  [
+   [
+    "bash",
+    {
+     "command": "grep -rn legacy_teu mods || echo clean"
+    }
+   ]
+  ],
+  "Replaced all calls with swapped arguments."
+ ],
+ "context_budget": 12000
+}

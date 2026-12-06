@@ -1,0 +1,48 @@
+{
+ "category": "coding",
+ "prompt": "tests/test_ship.py fails. Find and fix the bug(s) in the package (not the tests).",
+ "max_turns": 20,
+ "oracle": [
+  [
+   [
+    "read_file",
+    {
+     "path": "pkg/units.py"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "pkg/ship.py"
+    }
+   ]
+  ],
+  [
+   [
+    "edit_file",
+    {
+     "path": "pkg/units.py",
+     "old_text": "0.3408",
+     "new_text": "0.3048"
+    }
+   ],
+   [
+    "edit_file",
+    {
+     "path": "pkg/ship.py",
+     "old_text": "units.feet_to_m(length_ft) * beam_ft",
+     "new_text": "units.feet_to_m(length_ft) * units.feet_to_m(beam_ft)"
+    }
+   ]
+  ],
+  [
+   [
+    "bash",
+    {
+     "command": "python3 -m pytest -q tests || true"
+    }
+   ]
+  ],
+  "Fixed the constant and the unconverted beam."
+ ]
+}

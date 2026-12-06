@@ -1,0 +1,92 @@
+{
+ "category": "long",
+ "prompt": "logs/ has one operations log per month of 2025. Each log mentions a few berth delays, written in different styles (for example 'waited 2 hours at berth B3', 'B3: 2h delay', 'held ... at B3 for 2 hours'). Read every log, add up the delay hours per berth for the whole year, and write answer.json as {\"total_delay_hours\": <number>, \"worst_berth\": \"B?\", \"worst_berth_hours\": <number>}.",
+ "max_turns": 40,
+ "oracle": [
+  [
+   [
+    "read_file",
+    {
+     "path": "logs/2025-01.log"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "logs/2025-02.log"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "logs/2025-03.log"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "logs/2025-04.log"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "logs/2025-05.log"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "logs/2025-06.log"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "logs/2025-07.log"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "logs/2025-08.log"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "logs/2025-09.log"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "logs/2025-10.log"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "logs/2025-11.log"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "logs/2025-12.log"
+    }
+   ]
+  ],
+  [
+   [
+    "write_file",
+    {
+     "path": "answer.json",
+     "content": "{\"total_delay_hours\": 165.0, \"worst_berth\": \"B1\", \"worst_berth_hours\": 41.0}"
+    }
+   ]
+  ],
+  "Summed all delays."
+ ],
+ "context_budget": 12000
+}

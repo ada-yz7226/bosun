@@ -1,0 +1,56 @@
+{
+ "category": "coding",
+ "prompt": "Users report that the berth planner in planner.py gives wrong results. The tests in tests/ only cover part of the behaviour. Fix planner.py so that it follows SPEC.md exactly.",
+ "max_turns": 30,
+ "oracle": [
+  [
+   [
+    "read_file",
+    {
+     "path": "SPEC.md"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "planner.py"
+    }
+   ]
+  ],
+  [
+   [
+    "edit_file",
+    {
+     "path": "planner.py",
+     "old_text": "key=lambda c: (c[\"hours\"], c[\"vessel\"])",
+     "new_text": "key=lambda c: (c[\"arrival\"], c[\"vessel\"])"
+    }
+   ],
+   [
+    "edit_file",
+    {
+     "path": "planner.py",
+     "old_text": "b = max(range(n_berths), key=lambda i: (-free[i], i))",
+     "new_text": "b = min(range(n_berths), key=lambda i: (free[i], i))"
+    }
+   ],
+   [
+    "edit_file",
+    {
+     "path": "planner.py",
+     "old_text": "\"wait\": end - c[\"arrival\"]",
+     "new_text": "\"wait\": start - c[\"arrival\"]"
+    }
+   ]
+  ],
+  [
+   [
+    "bash",
+    {
+     "command": "python3 -m pytest -q tests || true"
+    }
+   ]
+  ],
+  "Fixed sort order, berth tie-break and wait."
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "category": "coding",
+ "prompt": "Rename the function dist() in geo.py to haversine_km() and update every caller in the project. No reference to the old name may remain, and behaviour must not change.",
+ "max_turns": 20,
+ "oracle": [
+  [
+   [
+    "read_file",
+    {
+     "path": "geo.py"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "route.py"
+    }
+   ],
+   [
+    "read_file",
+    {
+     "path": "ports.py"
+    }
+   ]
+  ],
+  [
+   [
+    "edit_file",
+    {
+     "path": "geo.py",
+     "old_text": "def dist(",
+     "new_text": "def haversine_km("
+    }
+   ],
+   [
+    "edit_file",
+    {
+     "path": "route.py",
+     "old_text": "from geo import dist",
+     "new_text": "from geo import haversine_km"
+    }
+   ],
+   [
+    "edit_file",
+    {
+     "path": "route.py",
+     "old_text": "sum(dist(p, q)",
+     "new_text": "sum(haversine_km(p, q)"
+    }
+   ],
+   [
+    "edit_file",
+    {
+     "path": "ports.py",
+     "old_text": "geo.dist(",
+     "new_text": "geo.haversine_km("
+    }
+   ]
+  ],
+  [
+   [
+    "bash",
+    {
+     "command": "grep -rn '\\bdist\\b' *.py || echo clean"
+    }
+   ]
+  ],
+  "Renamed."
+ ]
+}

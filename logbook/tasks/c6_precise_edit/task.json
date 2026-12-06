@@ -1,0 +1,26 @@
+{
+ "category": "coding",
+ "prompt": "In config.py change only the Port B timeout to 45 seconds. Leave every other line exactly as it is.",
+ "max_turns": 20,
+ "oracle": [
+  [
+   [
+    "read_file",
+    {
+     "path": "config.py"
+    }
+   ]
+  ],
+  [
+   [
+    "edit_file",
+    {
+     "path": "config.py",
+     "old_text": "PORT_B_TIMEOUT = 30",
+     "new_text": "PORT_B_TIMEOUT = 45"
+    }
+   ]
+  ],
+  "Done."
+ ]
+}

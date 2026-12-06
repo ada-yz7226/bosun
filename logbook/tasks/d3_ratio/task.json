@@ -1,0 +1,19 @@
+{
+ "category": "data",
+ "prompt": "Using data/la.csv (monthly Port of Los Angeles TEU), compute the 2024 ratio of loaded imports to loaded exports (sum over the year), rounded to 2 decimals. Write answer.json as {\"ratio_2024\": <number>}.",
+ "max_turns": 20,
+ "oracle": [
+  [
+   [
+    "bash",
+    {
+     "command": "python3 -c \"import csv, json; R = list(csv.DictReader(open('data/la.csv'))); I = lambda r, k: int(r[k]); Y = [r for r in R if r['ym'].startswith('2024')]; r = round(sum(I(x, 'loaded_imp') for x in Y) / sum(I(x, 'loaded_exp') for x in Y), 2); json.dump({'ratio_2024': r}, open('answer.json','w')); print(r)\""
+    }
+   ]
+  ],
+  "Done."
+ ],
+ "data": {
+  "dest": "data/la.csv"
+ }
+}
